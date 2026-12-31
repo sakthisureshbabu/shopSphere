@@ -4,13 +4,15 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class PaymentService {
-    private final PaymentProvider paymentProvider;
+    private final PaymentGateway paymentGateway;
 
-    public PaymentService(PaymentProvider paymentProvider) {
-        this.paymentProvider = paymentProvider;
+    public  PaymentService(PaymentGateway paymentGateway) {
+        this.paymentGateway = paymentGateway;
     }
 
     public void makePayment() {
-        paymentProvider.processPayment();
+        paymentGateway.initialize();
+        paymentGateway.cleanup();
+        paymentGateway.processPayment();
     }
 }
