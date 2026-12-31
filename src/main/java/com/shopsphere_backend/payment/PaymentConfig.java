@@ -6,7 +6,10 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class PaymentConfig {
 
-    @Bean
+    @Bean(
+        initMethod = "initialize",
+        destroyMethod = "cleanup"
+    )
     public PaymentGateway paymentGateway() {
         return new PaymentGateway();
     }
